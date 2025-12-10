@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JsXaml Samples</title>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --background: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    header h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+    
+    header h1 span {
+      color: var(--primary);
+    }
+    
+    nav {
+      display: flex;
+      gap: 8px;
+    }
+    
+    nav a {
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    
+    nav a:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+    
+    nav a.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    main {
+      padding: 24px;
+    }
+    
+    #app {
+      min-height: calc(100vh - 200px);
+    }
+    
+    .sample-info {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .sample-info h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    
+    .sample-info p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    
+    /* XAML Element Styles */
+    .jsxaml-window {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 400px;
+    }
+    
+    .jsxaml-stackpanel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .jsxaml-stackpanel[data-orientation="Horizontal"] {
+      flex-direction: row;
+      align-items: center;
+    }
+    
+    .jsxaml-grid {
+      display: grid;
+      gap: 8px;
+    }
+    
+    .jsxaml-dockpanel {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .jsxaml-wrappanel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .jsxaml-canvas {
+      position: relative;
+    }
+    
+    .jsxaml-border {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    
+    .jsxaml-scrollviewer {
+      overflow: auto;
+    }
+    
+    .jsxaml-textblock {
+      display: inline;
+      color: var(--text);
+    }
+    
+    .jsxaml-button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    
+    .jsxaml-button:hover {
+      background: var(--primary-hover);
+    }
+    
+    .jsxaml-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .jsxaml-textbox {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    .jsxaml-textbox:focus {
+      border-color: var(--primary);
+    }
+    
+    .jsxaml-checkbox,
+    .jsxaml-radiobutton {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .jsxaml-combobox {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+    }
+    
+    .jsxaml-listbox {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-height: 300px;
+      overflow: auto;
+    }
+    
+    .jsxaml-itemscontrol {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .jsxaml-tabcontrol {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    
+    .jsxaml-tabitem {
+      padding: 10px 20px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    
+    .jsxaml-datagrid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .jsxaml-datagrid th,
+    .jsxaml-datagrid td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .jsxaml-menu {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .jsxaml-menuitem {
+      padding: 8px 16px;
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 4px;
+    }
+    
+    .jsxaml-menuitem:hover {
+      background: var(--border);
+    }
+    
+    .jsxaml-slider {
+      width: 100%;
+      cursor: pointer;
+    }
+    
+    .jsxaml-hyperlinkbutton {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    .jsxaml-hyperlinkbutton:hover {
+      text-decoration: underline;
+    }
+    
+    .jsxaml-uniformgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><span>Js</span>Xaml Samples</h1>
+    <nav>
+      <a href="?sample=main" id="nav-main">Main</a>
+      <a href="?sample=todo" id="nav-todo">Todo App</a>
+      <a href="?sample=dashboard" id="nav-dashboard">Dashboard</a>
+      <a href="?sample=theming" id="nav-theming">Theming</a>
+      <a href="?sample=virtualization" id="nav-virtualization">Virtualization</a>
+      <a href="?sample=animations" id="nav-animations">Animations</a>
+    </nav>
+  </header>
+  
+  <main>
+    <div class="sample-info" id="sample-info">
+      <h2 id="sample-title">Loading...</h2>
+      <p id="sample-description"></p>
+    </div>
+    <div id="app"></div>
+  </main>
+
+  <script type="module" src="/src/index.js"></script>
+</body>
+</html>

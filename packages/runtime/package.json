@@ -1,0 +1,12 @@
+{
+  "name": "@jsxaml/runtime",
+  "version": "0.0.0",
+  "description": "JsXaml runtime in plain JavaScript (ESM)",
+  "type": "module",
+  "main": "src/index.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "echo \"@jsxaml/runtime build to be implemented\"",
+    "test": "vitest"
+  }
+}

@@ -1,0 +1,4 @@
+<Grid xmlns="urn:controls" 
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Button x:Name="myButton" Grid.Row="0" Grid.Column="1" Content="Cell"/>
+</Grid>

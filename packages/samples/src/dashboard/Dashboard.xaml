@@ -1,0 +1,264 @@
+<!-- Dashboard Sample - Main Layout -->
+<Window
+    xmlns="http://jsxaml.dev/runtime"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="JsXaml Dashboard"
+    Width="1200"
+    Height="800">
+    
+    <Window.Resources>
+        <!-- Card Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="10" Color="#20000000" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Metric Card Style -->
+        <Style x:Key="MetricValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="36" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        
+        <Style x:Key="MetricLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.6" />
+        </Style>
+        
+        <!-- Sidebar Item Style -->
+        <Style x:Key="NavItemStyle" TargetType="Button">
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="16,12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </Window.Resources>
+    
+    <Grid ColumnDefinitions="250,*">
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="#1e293b">
+            <DockPanel>
+                <!-- Logo -->
+                <StackPanel DockPanel.Dock="Top" Margin="20">
+                    <TextBlock 
+                        Text="Dashboard" 
+                        FontSize="24" 
+                        FontWeight="Bold"
+                        Foreground="White" />
+                    <TextBlock 
+                        Text="JsXaml Demo" 
+                        Foreground="#64748b" 
+                        FontSize="12" />
+                </StackPanel>
+                
+                <!-- Navigation -->
+                <StackPanel Margin="0,20,0,0">
+                    <Button Style="{StaticResource NavItemStyle}" Command="{Binding NavigateCommand}" CommandParameter="overview">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" Margin="0,0,12,0" />
+                            <TextBlock Text="Overview" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NavItemStyle}" Command="{Binding NavigateCommand}" CommandParameter="analytics">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📈" Margin="0,0,12,0" />
+                            <TextBlock Text="Analytics" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NavItemStyle}" Command="{Binding NavigateCommand}" CommandParameter="users">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="👥" Margin="0,0,12,0" />
+                            <TextBlock Text="Users" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NavItemStyle}" Command="{Binding NavigateCommand}" CommandParameter="settings">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚙️" Margin="0,0,12,0" />
+                            <TextBlock Text="Settings" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                
+                <!-- User Profile (at bottom) -->
+                <Border DockPanel.Dock="Bottom" Margin="16" Padding="12" Background="#334155" CornerRadius="8">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="40" Height="40" CornerRadius="20" Background="#4f46e5">
+                            <TextBlock 
+                                Text="{Binding UserInitials}" 
+                                HorizontalAlignment="Center" 
+                                VerticalAlignment="Center"
+                                Foreground="White"
+                                FontWeight="Bold" />
+                        </Border>
+                        <StackPanel Margin="12,0,0,0">
+                            <TextBlock Text="{Binding UserName}" Foreground="White" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding UserRole}" Foreground="#94a3b8" FontSize="12" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+        
+        <!-- Main Content -->
+        <Grid Grid.Column="1" Background="#f1f5f9">
+            <ScrollViewer Padding="30">
+                <StackPanel>
+                    <!-- Header -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,30">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Welcome back, {Binding FirstName}!" FontSize="28" FontWeight="Bold" />
+                            <TextBlock Text="Here's what's happening today" Opacity="0.6" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <TextBox Placeholder="Search..." Width="200" Margin="0,0,10,0" />
+                            <Button Content="🔔" Width="40" />
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- Metrics Grid -->
+                    <UniformGrid Columns="4" Margin="0,0,0,30">
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,15,0">
+                            <StackPanel>
+                                <TextBlock Text="Total Revenue" Style="{StaticResource MetricLabelStyle}" />
+                                <TextBlock Text="{Binding Revenue, StringFormat='${0:N0}'}" Style="{StaticResource MetricValueStyle}" />
+                                <TextBlock Text="+12.5% from last month" Foreground="#22c55e" FontSize="12" />
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,15,0">
+                            <StackPanel>
+                                <TextBlock Text="Active Users" Style="{StaticResource MetricLabelStyle}" />
+                                <TextBlock Text="{Binding ActiveUsers, StringFormat='{0:N0}'}" Style="{StaticResource MetricValueStyle}" />
+                                <TextBlock Text="+5.2% from last month" Foreground="#22c55e" FontSize="12" />
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,15,0">
+                            <StackPanel>
+                                <TextBlock Text="Conversion Rate" Style="{StaticResource MetricLabelStyle}" />
+                                <TextBlock Text="{Binding ConversionRate, StringFormat='{0:P1}'}" Style="{StaticResource MetricValueStyle}" />
+                                <TextBlock Text="-2.1% from last month" Foreground="#ef4444" FontSize="12" />
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Avg. Session" Style="{StaticResource MetricLabelStyle}" />
+                                <TextBlock Text="{Binding AvgSession}" Style="{StaticResource MetricValueStyle}" />
+                                <TextBlock Text="+0.3% from last month" Foreground="#22c55e" FontSize="12" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                    
+                    <!-- Charts Row -->
+                    <Grid ColumnDefinitions="2*,*" Margin="0,0,0,30">
+                        <!-- Revenue Chart -->
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,15,0">
+                            <StackPanel>
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+                                    <TextBlock Text="Revenue Overview" FontSize="18" FontWeight="SemiBold" />
+                                    <ComboBox Grid.Column="1" SelectedItem="{Binding ChartPeriod}">
+                                        <ComboBoxItem Content="Last 7 days" />
+                                        <ComboBoxItem Content="Last 30 days" />
+                                        <ComboBoxItem Content="Last 90 days" />
+                                    </ComboBox>
+                                </Grid>
+                                
+                                <!-- Simple bar chart visualization -->
+                                <ItemsControl ItemsSource="{Binding RevenueData}" Height="200">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Rows="1" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel VerticalAlignment="Bottom" Margin="4">
+                                                <Border 
+                                                    Height="{Binding Height}" 
+                                                    Background="#4f46e5" 
+                                                    CornerRadius="4,4,0,0" />
+                                                <TextBlock 
+                                                    Text="{Binding Label}" 
+                                                    HorizontalAlignment="Center"
+                                                    FontSize="10"
+                                                    Margin="0,4,0,0" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Activity Feed -->
+                        <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Recent Activity" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,15" />
+                                <ItemsControl ItemsSource="{Binding RecentActivity}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Padding="10,8" Margin="0,0,0,8" Background="#f8fafc" CornerRadius="4">
+                                                <Grid ColumnDefinitions="Auto,*">
+                                                    <Border Width="32" Height="32" CornerRadius="16" Background="{Binding Color}">
+                                                        <TextBlock 
+                                                            Text="{Binding Icon}" 
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                                        <TextBlock Text="{Binding Title}" FontWeight="Medium" />
+                                                        <TextBlock Text="{Binding Time}" FontSize="11" Opacity="0.6" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    
+                    <!-- Recent Orders Table -->
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+                                <TextBlock Text="Recent Orders" FontSize="18" FontWeight="SemiBold" />
+                                <Button Grid.Column="1" Content="View All" />
+                            </Grid>
+                            
+                            <DataGrid ItemsSource="{Binding RecentOrders}" AutoGenerateColumns="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Order ID" Binding="{Binding Id}" />
+                                    <DataGridTextColumn Header="Customer" Binding="{Binding Customer}" />
+                                    <DataGridTextColumn Header="Product" Binding="{Binding Product}" />
+                                    <DataGridTextColumn Header="Amount" Binding="{Binding Amount, StringFormat='${0:N2}'}" />
+                                    <DataGridTemplateColumn Header="Status">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border 
+                                                    Background="{Binding StatusColor}" 
+                                                    CornerRadius="12" 
+                                                    Padding="8,4">
+                                                    <TextBlock 
+                                                        Text="{Binding Status}" 
+                                                        FontSize="12"
+                                                        HorizontalAlignment="Center" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat='{0:MMM dd, yyyy}'}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

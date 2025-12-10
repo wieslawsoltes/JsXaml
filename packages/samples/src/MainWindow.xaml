@@ -1,0 +1,9 @@
+<StackPanel xmlns="urn:controls" Orientation="Vertical">
+  <TextBlock Text="Welcome to JsXaml!"/>
+  <TextBlock Text="This UI was defined in XAML and compiled to JavaScript."/>
+  <Button Content="Click Me" />
+  <StackPanel Orientation="Horizontal">
+    <Button Content="Save" />
+    <Button Content="Cancel" />
+  </StackPanel>
+</StackPanel>

@@ -1,0 +1,12 @@
+{
+  "name": "@jsxaml/devtools",
+  "version": "0.0.0",
+  "description": "Developer tools and diagnostics overlay for JsXaml (plain JS)",
+  "type": "module",
+  "main": "src/index.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "echo \"@jsxaml/devtools build to be implemented\"",
+    "test": "vitest"
+  }
+}

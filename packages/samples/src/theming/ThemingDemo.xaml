@@ -1,0 +1,239 @@
+<!-- Theming Demo - Demonstrates theme switching and dynamic styles -->
+<Window
+    xmlns="http://jsxaml.dev/runtime"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="JsXaml Theming Demo"
+    Width="800"
+    Height="600"
+    Background="{DynamicResource BackgroundColor}">
+    
+    <Window.Resources>
+        <!-- Light Theme -->
+        <ResourceDictionary x:Key="LightTheme">
+            <SolidColorBrush x:Key="BackgroundColor" Color="#ffffff" />
+            <SolidColorBrush x:Key="SurfaceColor" Color="#f8fafc" />
+            <SolidColorBrush x:Key="TextColor" Color="#1e293b" />
+            <SolidColorBrush x:Key="TextSecondaryColor" Color="#64748b" />
+            <SolidColorBrush x:Key="PrimaryColor" Color="#3b82f6" />
+            <SolidColorBrush x:Key="PrimaryHoverColor" Color="#2563eb" />
+            <SolidColorBrush x:Key="BorderColor" Color="#e2e8f0" />
+            <SolidColorBrush x:Key="AccentColor" Color="#8b5cf6" />
+        </ResourceDictionary>
+        
+        <!-- Dark Theme -->
+        <ResourceDictionary x:Key="DarkTheme">
+            <SolidColorBrush x:Key="BackgroundColor" Color="#0f172a" />
+            <SolidColorBrush x:Key="SurfaceColor" Color="#1e293b" />
+            <SolidColorBrush x:Key="TextColor" Color="#f1f5f9" />
+            <SolidColorBrush x:Key="TextSecondaryColor" Color="#94a3b8" />
+            <SolidColorBrush x:Key="PrimaryColor" Color="#60a5fa" />
+            <SolidColorBrush x:Key="PrimaryHoverColor" Color="#93c5fd" />
+            <SolidColorBrush x:Key="BorderColor" Color="#334155" />
+            <SolidColorBrush x:Key="AccentColor" Color="#a78bfa" />
+        </ResourceDictionary>
+        
+        <!-- High Contrast Theme -->
+        <ResourceDictionary x:Key="HighContrastTheme">
+            <SolidColorBrush x:Key="BackgroundColor" Color="#000000" />
+            <SolidColorBrush x:Key="SurfaceColor" Color="#1a1a1a" />
+            <SolidColorBrush x:Key="TextColor" Color="#ffffff" />
+            <SolidColorBrush x:Key="TextSecondaryColor" Color="#ffff00" />
+            <SolidColorBrush x:Key="PrimaryColor" Color="#00ffff" />
+            <SolidColorBrush x:Key="PrimaryHoverColor" Color="#ffffff" />
+            <SolidColorBrush x:Key="BorderColor" Color="#ffffff" />
+            <SolidColorBrush x:Key="AccentColor" Color="#ff00ff" />
+        </ResourceDictionary>
+        
+        <!-- Styles -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource SurfaceColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="Margin" Value="10" />
+        </Style>
+        
+        <Style x:Key="HeadingStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextColor}" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        
+        <Style x:Key="BodyTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryColor}" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource PrimaryColor}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource PrimaryHoverColor}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style x:Key="OutlineButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+    </Window.Resources>
+    
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceColor}" Padding="20" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderColor}">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Theming Demo" Style="{StaticResource HeadingStyle}" />
+                    <TextBlock Text="Dynamic theme switching with resource dictionaries" Style="{StaticResource BodyTextStyle}" />
+                </StackPanel>
+                
+                <!-- Theme Selector -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Theme:" Foreground="{DynamicResource TextColor}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <ComboBox 
+                        SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
+                        Width="150">
+                        <ComboBoxItem Content="Light" />
+                        <ComboBoxItem Content="Dark" />
+                        <ComboBoxItem Content="High Contrast" />
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" Padding="20">
+            <StackPanel>
+                <!-- Color Palette -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Color Palette" Style="{StaticResource HeadingStyle}" Margin="0,0,0,15" />
+                        <WrapPanel>
+                            <StackPanel Margin="0,0,20,10">
+                                <Border Width="60" Height="60" CornerRadius="8" Background="{DynamicResource BackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" />
+                                <TextBlock Text="Background" Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,20,10">
+                                <Border Width="60" Height="60" CornerRadius="8" Background="{DynamicResource SurfaceColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" />
+                                <TextBlock Text="Surface" Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,20,10">
+                                <Border Width="60" Height="60" CornerRadius="8" Background="{DynamicResource PrimaryColor}" />
+                                <TextBlock Text="Primary" Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,20,10">
+                                <Border Width="60" Height="60" CornerRadius="8" Background="{DynamicResource AccentColor}" />
+                                <TextBlock Text="Accent" Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,20,10">
+                                <Border Width="60" Height="60" CornerRadius="8" Background="{DynamicResource TextColor}" />
+                                <TextBlock Text="Text" Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,20,10">
+                                <Border Width="60" Height="60" CornerRadius="8" Background="{DynamicResource BorderColor}" />
+                                <TextBlock Text="Border" Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                            </StackPanel>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Typography -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Typography" Style="{StaticResource HeadingStyle}" Margin="0,0,0,15" />
+                        <TextBlock Text="Heading 1" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextColor}" />
+                        <TextBlock Text="Heading 2" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource TextColor}" />
+                        <TextBlock Text="Heading 3" FontSize="20" FontWeight="Medium" Foreground="{DynamicResource TextColor}" />
+                        <TextBlock Text="Body text appears in the secondary color and is used for supporting content." Style="{StaticResource BodyTextStyle}" Margin="0,10,0,0" />
+                        <TextBlock Text="Primary link text" Foreground="{DynamicResource PrimaryColor}" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+                
+                <!-- Buttons -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Buttons" Style="{StaticResource HeadingStyle}" Margin="0,0,0,15" />
+                        <WrapPanel>
+                            <Button Content="Primary Button" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,10" />
+                            <Button Content="Outline Button" Style="{StaticResource OutlineButtonStyle}" Margin="0,0,10,10" />
+                            <Button Content="Disabled" Style="{StaticResource PrimaryButtonStyle}" IsEnabled="False" Margin="0,0,10,10" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Form Controls -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Form Controls" Style="{StaticResource HeadingStyle}" Margin="0,0,0,15" />
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,15">
+                                <TextBlock Text="Text Input" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,5" />
+                                <TextBox Placeholder="Enter text..." />
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="10,0,0,15">
+                                <TextBlock Text="Dropdown" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,5" />
+                                <ComboBox>
+                                    <ComboBoxItem Content="Option 1" IsSelected="True" />
+                                    <ComboBoxItem Content="Option 2" />
+                                    <ComboBoxItem Content="Option 3" />
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,15">
+                                <TextBlock Text="Checkbox" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,5" />
+                                <CheckBox Content="Accept terms" />
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,0,15">
+                                <TextBlock Text="Radio Buttons" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,5" />
+                                <RadioButton Content="Option A" GroupName="options" IsChecked="True" />
+                                <RadioButton Content="Option B" GroupName="options" />
+                            </StackPanel>
+                            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
+                                <TextBlock Text="Slider" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,5" />
+                                <Slider Minimum="0" Maximum="100" Value="50" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Sample Card -->
+                <Border Style="{StaticResource CardStyle}">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Border 
+                            Grid.Column="0" 
+                            Width="80" 
+                            Height="80" 
+                            CornerRadius="8" 
+                            Background="{DynamicResource AccentColor}"
+                            Margin="0,0,20,0">
+                            <TextBlock 
+                                Text="JX" 
+                                FontSize="32" 
+                                FontWeight="Bold" 
+                                Foreground="White"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="JsXaml Framework" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextColor}" />
+                            <TextBlock Text="A modern XAML-to-JavaScript compiler and runtime" Style="{StaticResource BodyTextStyle}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Button Content="Learn More" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" />
+                                <Button Content="View Docs" Style="{StaticResource OutlineButtonStyle}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

@@ -1,0 +1,17 @@
+{
+  "name": "jsxaml",
+  "version": "0.0.0",
+  "description": "JsXaml CLI in plain JavaScript",
+  "type": "module",
+  "bin": {
+    "jsxaml": "src/cli.js"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "echo \"jsxaml CLI build to be implemented\"",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@jsxaml/compiler": "workspace:*"
+  }
+}

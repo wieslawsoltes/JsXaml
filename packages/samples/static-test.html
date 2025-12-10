@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JsXaml Static Test</title>
+  <style>
+    body { font-family: system-ui; padding: 20px; }
+    .jsxaml-window { border: 2px solid blue; padding: 10px; margin: 10px 0; }
+    .jsxaml-stackpanel { display: flex; flex-direction: column; gap: 8px; border: 1px solid green; padding: 5px; }
+    .jsxaml-grid { border: 1px solid red; padding: 5px; }
+    .jsxaml-textblock { display: block; background: #f0f0f0; padding: 4px; }
+    .jsxaml-button { background: #0078d4; color: white; border: none; padding: 8px 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>JsXaml Static Rendering Test</h1>
+  <div id="result"></div>
+  <script type="module">
+    // Embedded compiled Todo virtual tree (simplified)
+    const todoTree = {
+      kind: "Element",
+      typeName: "Window",
+      namespaceUri: "http://jsxaml.dev/runtime",
+      attributes: [],
+      children: [
+        {
+          kind: "Element",
+          typeName: "Window.Resources",
+          namespaceUri: "http://jsxaml.dev/runtime",
+          attributes: [],
+          children: []
+        },
+        {
+          kind: "Element",
+          typeName: "Grid",
+          namespaceUri: "http://jsxaml.dev/runtime",
+          attributes: [
+            { kind: "Attribute", property: "RowDefinitions", owner: null, binding: null, value: "Auto,Auto,*,Auto" }
+          ],
+          children: [
+            {
+              kind: "Element",
+              typeName: "StackPanel",
+              attributes: [{ kind: "Attribute", property: "Row", owner: "Grid", value: "0" }],
+              children: [
+                {
+                  kind: "Element",
+                  typeName: "TextBlock",
+                  attributes: [
+                    { kind: "Attribute", property: "Text", value: "Todo App" },
+                    { kind: "Attribute", property: "FontSize", value: "32" }
+                  ],
+                  children: []
+                },
+                {
+                  kind: "Element",
+                  typeName: "TextBlock",
+                  attributes: [
+                    { kind: "Attribute", property: "Text", value: "Items remaining info here" }
+                  ],
+                  children: []
+                }
+              ]
+            },
+            {
+              kind: "Element",
+              typeName: "Button",
+              attributes: [
+                { kind: "Attribute", property: "Content", value: "Add Item" }
+              ],
+              children: []
+            }
+          ]
+        }
+      ]
+    };
+
+    // Filtering functions
+    function isPropertyElement(typeName) {
+      return typeName && typeName.includes('.');
+    }
+
+    function isMetadataElement(typeName) {
+      const metadataTypes = new Set(['Style', 'Setter', 'Trigger', 'DataTemplate']);
+      return metadataTypes.has(typeName);
+    }
+
+    function getVisualChildren(node) {
+      if (!node.children) return [];
+      return node.children.filter(child => {
+        if (child.kind !== 'Element') return child.kind === 'Text';
+        if (isPropertyElement(child.typeName)) return false;
+        if (isMetadataElement(child.typeName)) return false;
+        return true;
+      });
+    }
+
+    // Render function
+    function renderToDom(node, parent) {
+      if (!node || node.kind !== 'Element') return null;
+      
+      const typeName = node.typeName;
+      if (isPropertyElement(typeName) || isMetadataElement(typeName)) return null;
+
+      const tagMap = {
+        Window: "div",
+        StackPanel: "div",
+        Grid: "div",
+        TextBlock: "span",
+        Button: "button"
+      };
+
+      const tag = tagMap[typeName] || "div";
+      const element = document.createElement(tag);
+      element.className = `jsxaml-${typeName.toLowerCase()}`;
+
+      let text = null;
+      for (const attr of node.attributes || []) {
+        if (attr.property === "Text" || attr.property === "Content") {
+          text = attr.value;
+        } else if (attr.property === "FontSize") {
+          element.style.fontSize = attr.value + 'px';
+        }
+      }
+
+      if (text) {
+        element.textContent = text;
+      }
+
+      const visualChildren = getVisualChildren(node);
+      for (const child of visualChildren) {
+        renderToDom(child, element);
+      }
+
+      parent.appendChild(element);
+      return element;
+    }
+
+    // Test
+    const result = document.getElementById('result');
+    
+    // Show debug info
+    const debug = document.createElement('pre');
+    debug.style.background = '#f5f5f5';
+    debug.style.padding = '10px';
+    debug.style.fontSize = '12px';
+    
+    const visualKids = getVisualChildren(todoTree);
+    debug.textContent = `Root: ${todoTree.typeName}
+Children count: ${todoTree.children.length}
+Visual children: ${visualKids.length} (${visualKids.map(c => c.typeName).join(', ')})
+`;
+    result.appendChild(debug);
+
+    // Render
+    const container = document.createElement('div');
+    container.innerHTML = '<h3>Rendered Output:</h3>';
+    result.appendChild(container);
+    
+    renderToDom(todoTree, container);
+    
+    // Count
+    const elemCount = container.querySelectorAll('*').length;
+    debug.textContent += `Rendered ${elemCount} DOM elements`;
+  </script>
+</body>
+</html>

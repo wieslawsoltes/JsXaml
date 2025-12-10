@@ -1,0 +1,135 @@
+<!-- Todo App Sample - Main Window -->
+<Window
+    xmlns="http://jsxaml.dev/runtime"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="JsXaml Todo App"
+    Width="500"
+    Height="600">
+    
+    <Window.Resources>
+        <!-- Styles -->
+        <Style x:Key="CompletedTextStyle" TargetType="TextBlock">
+            <Setter Property="TextDecorations" Value="Strikethrough" />
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+        
+        <Style x:Key="TodoItemStyle" TargetType="Border">
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="Margin" Value="0,4,0,0" />
+            <Setter Property="Background" Value="#f5f5f5" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        
+        <!-- Converters -->
+        <BoolToVisibilityConverter x:Key="BoolToVisibility" />
+        <InverseBoolConverter x:Key="InverseBool" />
+    </Window.Resources>
+    
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="20">
+            <TextBlock 
+                Text="Todo App" 
+                FontSize="32" 
+                FontWeight="Bold"
+                HorizontalAlignment="Center" />
+            <TextBlock 
+                Text="{Binding ItemsRemaining, StringFormat='{0} items remaining'}" 
+                HorizontalAlignment="Center"
+                Opacity="0.6" />
+        </StackPanel>
+        
+        <!-- Add Todo Form -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="20,0,20,20">
+            <TextBox 
+                Grid.Column="0"
+                Text="{Binding NewTodoText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                Placeholder="What needs to be done?"
+                KeyDown="HandleKeyDown" />
+            <Button 
+                Grid.Column="1"
+                Content="Add"
+                Command="{Binding AddTodoCommand}"
+                Margin="10,0,0,0" />
+        </Grid>
+        
+        <!-- Filter Tabs -->
+        <StackPanel 
+            Grid.Row="2" 
+            Orientation="Horizontal" 
+            HorizontalAlignment="Center"
+            Margin="0,0,0,10">
+            <RadioButton 
+                Content="All" 
+                IsChecked="{Binding FilterAll}" 
+                GroupName="Filter" />
+            <RadioButton 
+                Content="Active" 
+                IsChecked="{Binding FilterActive}" 
+                GroupName="Filter"
+                Margin="10,0" />
+            <RadioButton 
+                Content="Completed" 
+                IsChecked="{Binding FilterCompleted}" 
+                GroupName="Filter" />
+        </StackPanel>
+        
+        <!-- Todo List -->
+        <ScrollViewer Grid.Row="2" Margin="20,40,20,0">
+            <ItemsControl ItemsSource="{Binding FilteredTodos}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource TodoItemStyle}">
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <CheckBox 
+                                    Grid.Column="0"
+                                    IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                                    VerticalAlignment="Center" />
+                                
+                                <TextBlock 
+                                    Grid.Column="1"
+                                    Text="{Binding Title}"
+                                    VerticalAlignment="Center"
+                                    Margin="10,0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                    <Setter Property="Opacity" Value="0.5" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                
+                                <Button 
+                                    Grid.Column="2"
+                                    Content="×"
+                                    Command="{Binding DataContext.RemoveTodoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}"
+                                    Background="Transparent"
+                                    FontSize="18"
+                                    Padding="8,4" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        
+        <!-- Footer Actions -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="20">
+            <TextBlock 
+                Grid.Column="0"
+                Text="{Binding StatusText}"
+                VerticalAlignment="Center"
+                Opacity="0.6" />
+            <Button 
+                Grid.Column="1"
+                Content="Clear Completed"
+                Command="{Binding ClearCompletedCommand}"
+                Visibility="{Binding HasCompleted, Converter={StaticResource BoolToVisibility}}" />
+        </Grid>
+    </Grid>
+</Window>

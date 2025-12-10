@@ -1,0 +1,256 @@
+<!-- List Virtualization Demo - Demonstrates efficient rendering of large lists -->
+<Window
+    xmlns="http://jsxaml.dev/runtime"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="JsXaml Virtualization Demo"
+    Width="900"
+    Height="700">
+    
+    <Window.Resources>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="8" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="4" Color="#10000000" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="MetricStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="32" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#3b82f6" />
+        </Style>
+    </Window.Resources>
+    
+    <Grid RowDefinitions="Auto,Auto,*" Background="#f1f5f9">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" Padding="20" BorderThickness="0,0,0,1" BorderBrush="#e2e8f0">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel>
+                    <TextBlock Text="List Virtualization Demo" FontSize="24" FontWeight="Bold" />
+                    <TextBlock Text="Efficiently rendering large datasets with virtualized panels" Opacity="0.6" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Items:" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <ComboBox SelectedItem="{Binding ItemCount, Mode=TwoWay}" Width="120">
+                        <ComboBoxItem Content="1,000" Tag="1000" />
+                        <ComboBoxItem Content="10,000" Tag="10000" />
+                        <ComboBoxItem Content="100,000" Tag="100000" />
+                        <ComboBoxItem Content="1,000,000" Tag="1000000" />
+                    </ComboBox>
+                    <Button Content="Regenerate" Command="{Binding RegenerateCommand}" Margin="10,0,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Performance Metrics -->
+        <UniformGrid Grid.Row="1" Columns="4" Margin="20,20,20,0">
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Total Items" FontSize="12" Opacity="0.6" />
+                    <TextBlock Text="{Binding TotalItems, StringFormat='{0:N0}'}" Style="{StaticResource MetricStyle}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Rendered Items" FontSize="12" Opacity="0.6" />
+                    <TextBlock Text="{Binding RenderedItems, StringFormat='{0:N0}'}" Style="{StaticResource MetricStyle}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Scroll Position" FontSize="12" Opacity="0.6" />
+                    <TextBlock Text="{Binding ScrollPosition, StringFormat='{0:P0}'}" Style="{StaticResource MetricStyle}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Frame Time" FontSize="12" Opacity="0.6" />
+                    <TextBlock Text="{Binding FrameTime, StringFormat='{0:F1}ms'}" Style="{StaticResource MetricStyle}" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+        
+        <!-- Main Content with Tabs -->
+        <TabControl Grid.Row="2" Margin="20">
+            <!-- Standard VirtualizingStackPanel -->
+            <TabItem Header="Virtualized List">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock 
+                        Grid.Row="0" 
+                        Text="VirtualizingStackPanel - Only renders visible items" 
+                        Margin="0,0,0,10"
+                        Opacity="0.6" />
+                    
+                    <ListBox 
+                        Grid.Row="1" 
+                        ItemsSource="{Binding Items}"
+                        VirtualizingPanel.IsVirtualizing="True"
+                        VirtualizingPanel.VirtualizationMode="Recycling"
+                        VirtualizingPanel.ScrollUnit="Pixel"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                        ScrollChanged="OnScrollChanged">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <VirtualizingStackPanel />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12" Margin="0,2" Background="#f8fafc" CornerRadius="4">
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <Border 
+                                            Width="40" 
+                                            Height="40" 
+                                            CornerRadius="20" 
+                                            Background="{Binding Color}">
+                                            <TextBlock 
+                                                Text="{Binding Initials}" 
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Foreground="White"
+                                                FontWeight="Bold" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="12,0">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Medium" />
+                                            <TextBlock Text="{Binding Email}" FontSize="12" Opacity="0.6" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding Id, StringFormat='#{0}'}" FontSize="12" Opacity="0.5" />
+                                            <TextBlock Text="{Binding Department}" FontSize="12" Opacity="0.6" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </TabItem>
+            
+            <!-- Grid Virtualization -->
+            <TabItem Header="Virtualized Grid">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock 
+                        Grid.Row="0" 
+                        Text="VirtualizingWrapPanel - Virtualizes items in a grid layout" 
+                        Margin="0,0,0,10"
+                        Opacity="0.6" />
+                    
+                    <ListBox 
+                        Grid.Row="1" 
+                        ItemsSource="{Binding Items}"
+                        VirtualizingPanel.IsVirtualizing="True"
+                        VirtualizingPanel.VirtualizationMode="Recycling">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <VirtualizingWrapPanel ItemWidth="200" ItemHeight="120" />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border 
+                                    Width="180" 
+                                    Height="100" 
+                                    Margin="4" 
+                                    Padding="12" 
+                                    Background="White" 
+                                    CornerRadius="8"
+                                    BorderBrush="#e2e8f0"
+                                    BorderThickness="1">
+                                    <StackPanel>
+                                        <Grid ColumnDefinitions="Auto,*">
+                                            <Border 
+                                                Width="32" 
+                                                Height="32" 
+                                                CornerRadius="16" 
+                                                Background="{Binding Color}">
+                                                <TextBlock 
+                                                    Text="{Binding Initials}" 
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Foreground="White"
+                                                    FontSize="12"
+                                                    FontWeight="Bold" />
+                                            </Border>
+                                            <TextBlock 
+                                                Grid.Column="1" 
+                                                Text="{Binding Id, StringFormat='#{0}'}" 
+                                                HorizontalAlignment="Right"
+                                                FontSize="11"
+                                                Opacity="0.5" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding Name}" FontWeight="Medium" FontSize="13" Margin="0,8,0,0" />
+                                        <TextBlock Text="{Binding Department}" FontSize="11" Opacity="0.6" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </TabItem>
+            
+            <!-- Data Grid -->
+            <TabItem Header="Virtualized DataGrid">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock 
+                        Grid.Row="0" 
+                        Text="DataGrid with row virtualization" 
+                        Margin="0,0,0,10"
+                        Opacity="0.6" />
+                    
+                    <DataGrid 
+                        Grid.Row="1"
+                        ItemsSource="{Binding Items}"
+                        AutoGenerateColumns="False"
+                        EnableRowVirtualization="True"
+                        EnableColumnVirtualization="True"
+                        VirtualizingPanel.IsVirtualizing="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200" />
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="250" />
+                            <DataGridTextColumn Header="Department" Binding="{Binding Department}" Width="150" />
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100" />
+                            <DataGridTextColumn Header="Joined" Binding="{Binding JoinedDate, StringFormat='{0:MMM dd, yyyy}'}" Width="120" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            
+            <!-- Comparison -->
+            <TabItem Header="Non-Virtualized (Warning!)">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <Border Grid.Row="0" Background="#fef2f2" Padding="12" CornerRadius="4" Margin="0,0,0,10">
+                        <TextBlock Text="⚠️ Warning: This tab loads ALL items without virtualization. May cause performance issues with large datasets!" Foreground="#dc2626" />
+                    </Border>
+                    
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="Load Without Virtualization" Command="{Binding LoadNonVirtualizedCommand}" />
+                        <TextBlock 
+                            Text="{Binding NonVirtualizedLoadTime, StringFormat='Load time: {0:F0}ms'}" 
+                            VerticalAlignment="Center"
+                            Margin="15,0,0,0"
+                            Opacity="0.6" />
+                    </StackPanel>
+                    
+                    <ListBox 
+                        Grid.Row="2" 
+                        ItemsSource="{Binding NonVirtualizedItems}"
+                        VirtualizingPanel.IsVirtualizing="False">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12" Margin="0,2" Background="#f8fafc" CornerRadius="4">
+                                    <TextBlock Text="{Binding Name}" />
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

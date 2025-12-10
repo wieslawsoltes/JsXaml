@@ -1,0 +1,4 @@
+<StackPanel xmlns="urn:controls" Orientation="Vertical">
+  <TextBlock Text="Hello"/>
+  <Button Content="{Binding ClickCommand}"/>
+</StackPanel>
